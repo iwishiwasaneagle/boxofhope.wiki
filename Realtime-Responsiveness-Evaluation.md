@@ -2,6 +2,24 @@
 
 # `webapp`
 
+As `webapp` was written using [React][react], it allowed us to use [Promises][promises]. These allow fully asynchronous functionality.
+
+Of course pressing a button and having the request take minutes is no good even if that request is threaded. Testing using the Firefox debug console showed a mean of `88.4118 ±35.209 ms` when using the standard `fetch` function. This was sufficiently fast.
+![Webapp performance](https://github.com/iwishiwasaneagle/boxofhope/blob/aadcf39285f8cd45d0dd9e24f53fbe111bfc285f/img/boh_webapp_sub.png)
+
+Finally, loading times are very important for user QOL. Particularly for mobile. Using [Load Time][loadtime], it was found that the whole website loads within `712ms` to `1000ms` when in the npm `development` environment.
+
+![Load performance (dev)](https://github.com/iwishiwasaneagle/boxofhope/blob/cc13ccb67c5d3554469577dfc034bb2218682827/img/boh_webapp_load.png)
+
+This was improved by around `200ms` to `500ms` when "compiled" via the react engine.
+
+![Load performance (prod)](https://github.com/iwishiwasaneagle/boxofhope/blob/bde4caaceaf94c271065376acfc1a2292b30e972/img/boh_webapp_load_prod.png)
+
+
+[loadtime]: https://addons.mozilla.org/en-GB/firefox/addon/load-time/
+[react]: https://reactjs.org/
+[promises]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+
 # `io_server`
 
 `io_server` had a core issue when it came to event-driven programming. Namely, the "user home" functionality could not be implemented in a event-driven manner. However, after consultation with Dr Bailey and Dr Porr, it was discussed that if it was ensured that these functions were run asynchronously then this would pass the requirements.  
