@@ -12,6 +12,25 @@ It was identified early on that the low-level aspects of this project were not p
 
 Next, we turn to the NFC detection functionality. Since the NFC device (PN532) requires a significant amount of time to detect a device, it was again decided to call the functionality as required. Through `libnfc` this was easily done via `nfc_initiator_poll_target`. However, as the name suggests, this is again a polling based function this is because by nature NFC is not even-driven and requires active scanning. Therefore, at the end of the aforementioned door `close->open->close` state check, the NFC reader is triggered from within the `io::Door_Runnable` thread. Furthermore, a one-shot functionality was added for more data gathering over time for `webapp`. This started the poll in a new thread. 
 
+Finally, the sanitation would be done via UVC. By nature, this is a highly dangerous feature and needs to be implemented with utmost care. Therefore, 2 kill-switches are to be used; one hardware the other software. That is
+```
+if DOOR == OPEN
+    turn off UVC LED at all costs
+end
+```
+The software aspect of this is implemented [here][BOH_uvckillswitch] and is a low-level interrupt for any form of edge on the door-switch PIN will trigger a check if the door is open, if so the UVC LEDs are turned off.
+
+Out test for real-time development can be seen below and satisfies the team's expectations for `io_server`
+| Problem | Solution | Fixed |
+|-|-|:-:|
+| `IsUserHome` has to be polled  | - Fully managed within seperate thread<br>- Low polling times | ✅ |
+| Low amount of event-driven features | - Expanded `wiringPi`s `waitForInterrupt` functionality at https://github.com/iwishiwasaneagle/wiringPi<br>- Ensured any event-driven features are truly event-driven and not a wrapper for polling<br>  | ✅ |
+| NFC via RPI standard `libnfc` library is achieved using polling | - Only run from threads<br>- Single thread one-shot functionality for `api` state updating | ✅ |
+| UVC LEDs are harmful | - Interrupt registered with kill-switch for UVC LEDs during the duration of the sanitation process |  |
+| API calls via `libcurl` could slow the system down | - `libcurl` - a industry standard  - was used due to it's high reliability and solid performance. [@josephscott][josephscott] shows that a simple `GET` request to a **full webpage** takes around `0.164s`. `0.092s` was due to data transfer, and therefore accounted for 52% of the request time. `api` requests are raw JSON and with minimal data and are at a maximum a few kilobytes.  | ✅ |
+
 [BOH_blockingwaitfordoor]: https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/io_server/src/io_door.cpp#L3-L14
 [BOH_uvcrunnable]: https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/io_server/src/io_uvc.cpp#L21-L81
 [WP_waitForInterrupt]: https://github.com/iwishiwasaneagle/WiringPi/blob/f16e757ba44783d587360d76ade71824ae3f94db/wiringPi/wiringPi.c#L1914-L2021
+[BOH_uvckillswitch]: https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/io_server/src/io_uvc.cpp#L51-L62
+[josephscott]: https://blog.josephscott.org/2011/10/14/timing-details-with-curl/
