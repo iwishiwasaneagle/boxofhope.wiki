@@ -2,7 +2,8 @@
 
 General Info: mention average response time, importance of response time etc. 
 
-Table: 
+The following table outlines the response times for each API request. This data was gathered during API testing, as laid out in the `api` [README.md](../blob/main/api/README.md).
+
 | Request Type  |  Request  | Response Time (ms) |   
 |---|---|:-:|
 |POST   |/state/register-new        | 73 |   
