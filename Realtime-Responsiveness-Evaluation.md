@@ -1,27 +1,43 @@
 # `api`
 
-General Info: 
+General Info: mention average response time, importance of response time etc. 
 
 Table: 
 | Request Type  |  Request  | Response Time (ms) |   
-|---|---|---|
-|POST   |   |   |   
-|GET   |   |   |   
-|GET   |   |   |   
-|GET   |   |   |   
-|GET   |   |   |
-|GET   |   |   |   
-|GET   |   |   |
-|GET   |   |   |   
-|GET   |   |   |
-|GET   |   |   |   
-|GET   |   |   |
-|GET   |   |   |   
-|GET   |   |   |
-|GET   |   |   |   
-|GET   |   |   |
-|GET   |   |   |   
-|GET   |   |   |
+|---|---|:-:|
+|POST   |/state/register-new        | 73 |   
+|GET    |/state/uvc/latest          | 11 |   
+|GET    |/state/uvc/all             | 6  |   
+|GET    |/state/uvc/since/:days     | 6  |   
+|GET    |/state/door/latest         | 5  |   
+|GET    |/state/door/all            | 6  |   
+|GET    |/state/door/since/:days    | 6  |   
+|GET    |/state/mask/latest         | 11 |   
+|GET    |/state/mask/all            | 6  |   
+|GET    |/state/mask/since/:days    | 5  |  
+|DELETE |/state/:id                 | 5  |   
+|POST   |/userHome/user-status      | 7  |   
+|GET    |/userHome/user-status/:id  | 6  |
+|GET    |/userHome/latest           | 5  |   
+|GET    |/userHome/all              | 6  |
+|GET    |/userHome/since/:days      | 6  |   
+|PUT    |/userHome/user-status/:id  | 8  |
+|DELETE |/userHome/user-status/:id  | 5  |   
+|POST   |/settings/register-new     | 6  |
+|GET    |/settings/sterilisation    | 6  |   
+|GET    |/settings/max-wears        | 5  |
+|GET    |/settings/max-days         | 6  |   
+|DELETE |/settings/:id              | 6  |  
+|POST   |/mask/register-new         | 7  |
+|GET    |/mask/:id                  | 6  |   
+|PUT    |/mask/:id                  | 5  |
+|GET    |/mask/mask-count           | 6  |   
+|DELETE |/mask/:id                  | 5  |
+|POST   |/notification/register-new | 10 |
+|GET    |/notification/id/:id       | 6  |   
+|POST   |notification/send/:id      | 7  |
+|GET    |/notification/latest       | 12 |   
+|DELETE |/notification/id/:id       | 5  |
 
 # `webapp`
 
