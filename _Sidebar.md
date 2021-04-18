@@ -1,6 +1,7 @@
 # Table of contents
 * [Home][home]
 * [Project Specifications][projcspecs]
+* [Realtime Responsiveness Evaluation][realtime]
 * [Setup][setup]
    * [Hardware][setuphardware]
    * [Software][setupsoftware]
@@ -14,6 +15,7 @@
 
 [home]: https://github.com/iwishiwasaneagle/boxofhope/wiki
 [projcspecs]: https://github.com/iwishiwasaneagle/boxofhope/wiki/Project-Specifications
+[realtime]: https://github.com/iwishiwasaneagle/boxofhope/wiki/Realtime-Responsiveness-Evaluation
 [setup]: https://github.com/iwishiwasaneagle/boxofhope/wiki/Setup
 [setuphardware]: https://github.com/iwishiwasaneagle/boxofhope/wiki/Setup---Hardware
 [setupsoftware]: https://github.com/iwishiwasaneagle/boxofhope/wiki/Setup-Software
