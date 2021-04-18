@@ -58,3 +58,9 @@ npm start
 cd /opt/boxofhope/io_server
 sudo ./build/io_server -r --api http://jheraspi.local:3001 --user 192.168.0.40
 ```
+
+You may wish to run BOH on your raspberry pi but access the everything on your local machine. This is not possible with `io_server`, however `webapp` and `api` can be easily routed via SSH to your local machine. Simply run
+```bash
+ssh -NL 3000:localhost:3000 [USER]@[RPI_IP] -L 3001:localhost:3001 [USER]@[RPI_IP]
+```
+Then access `webapp` at `https://localhost:3000` and `api` at `https://localhost:300` with full access via Firefox debug console or Postman.
