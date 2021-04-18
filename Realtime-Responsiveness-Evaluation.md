@@ -4,7 +4,7 @@
 
 As `webapp` was written using [React][react], it allowed us to use [Promises][promises]. These allow fully asynchronous functionality when developing the web app. These can be chained together to ensure that no aspect of the GUI ever blocks the main thread. 
 
-Of course pressing a button and having the request take minutes is no good even if that request is threaded. Testing using the Firefox debug console showed a mean of `88.4118 ±35.209 ms` when using the standard `fetch` function. This was sufficiently fast.
+Of course pressing a button and having the request take minutes is no good even if that request is threaded. Testing using the Firefox debug console showed a mean of `88.4118 ±35.209 ms` when using the standard `fetch` function.
 ![Webapp performance](https://github.com/iwishiwasaneagle/boxofhope/blob/aadcf39285f8cd45d0dd9e24f53fbe111bfc285f/img/boh_webapp_sub.png)
 
 Loading times are very important for user QOL. Particularly for mobile. Using [Load Time][loadtime], it was found that the whole website loads within `712ms` to `1000ms` when in the npm `development` environment.
@@ -15,7 +15,7 @@ This was improved by around `200ms` to `500ms` when "compiled" via the react eng
 
 ![Load performance (prod)](https://github.com/iwishiwasaneagle/boxofhope/blob/bde4caaceaf94c271065376acfc1a2292b30e972/img/boh_webapp_load_prod.png)
 
-Finally, the webapp uses [chatrt.js][chartjs] to display data, as well as [react-bootstrap][reactbootstrap] for styling. Therefore FPS performance is key for a smooth UX. Below is a timeline of the frames per second (FPS) during heavy usage. As can be seen, a maximum FPS of `60` is achieved and a minimum of `8.54` with an average of `56.78`. This is good performance for a web app that has not been optimized for performance. Note: the minimum FPS was achieved during two refreshes of the page.
+Finally, the webapp uses [chatrt.js][chartjs] to display data, as well as [react-bootstrap][reactbootstrap] for styling. Therefore FPS performance is key for a smooth UX. Below is a timeline of the frames per second (FPS) during heavy usage. As can be seen, a maximum FPS of `60` is achieved and a minimum of `8.54` with an average of `56.78`. Note: the minimum FPS was achieved during two refreshes of the page.
 
 ![FPS performance](https://github.com/iwishiwasaneagle/boxofhope/blob/1a09a6ef31b7df54f62a2562c89d0ff08144da5d/img/boh_webapp_fps.png)
 
