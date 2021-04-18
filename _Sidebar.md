@@ -5,7 +5,7 @@
 * [Setup][setup]
    * [Hardware][setuphardware]
    * [Software][setupsoftware]
-* [System overview][sysoverview]
+* [System Overview][sysoverview]
 * [Usage][usage]
 
 # Quick access
