@@ -17,5 +17,39 @@ SDA -> 3
 SCL -> 5
 ```
 
+## Switch
+
+```bash
+# switch -> RPi physical pins
+# pull down resistor used 
+Switch+ -> VCC -> 4
+Switch- -> GPIO_18 -> 12
+        -> resistor -> GND -> 6
+```
+
+## Indicator LED
+
+```bash
+# indicator LED -> RPi physical pins
+LED+ -> GPIO_22 -> 15
+LED- -> GND -> 6
+```
+
+## UV LED
+
+```bash
+# UV LED -> RPi physical pins
+# current limiting resistor used 
+LED+ -> resistor -> VCC -> 4
+LED- -> FET_D 
+        FET_S -> GND -> 6
+        FET_G -> GPIO_27 -> 13
+```
+
+## IMPORTANT
+
+All components need to share a common ground! Otherwise, damage will occur. 
+
 
 [pn532tutorial]: https://blog.stigok.com/2017/10/12/setting-up-a-pn532-nfc-module-on-a-raspberry-pi-using-i2c.html
+
