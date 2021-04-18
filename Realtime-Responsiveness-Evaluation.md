@@ -1,0 +1,17 @@
+# `api`
+
+# `webapp`
+
+# `io_server`
+
+`io_server` had a core issue when it came to event-driven programming. Namely, the "user home" functionality could not be implemented in a event-driven manner. However, after consultation with Dr Bailey and Dr Porr, it was discussed that if it was ensured that these functions were run asynchronously then this would pass the requirements.  
+
+As can be seen from the [`io::IO_Server` code](https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/io_server/src/io_server.cpp#L36-L71), the [`io::IsUserHome_Runnable`](https://boxofhope.co.uk/docs/classio_1_1IsUserHome__Runnable.html) is started along with the [`io::Door_Runnable`](https://boxofhope.co.uk/docs/classio_1_1Door__Runnable.html) whilst a heart beat while-loop keeps the system running and listens for `SIGINT` and `SIGTERM` interrupts. Through this, all functionality of the system can be run simultaneously without blocking ANY threads. Furthermore, through the use of `boost::asio::steady_timer`, the threads are put to sleep until the next poll is required further increasing system performance.
+
+It was identified early on that the low-level aspects of this project were not particularly event-driven, therefore it was of utmost importance to ensure that any event-driven functionality was used instead of polling. Lead programmer [Jan-Hendrik Ewers](https://github.com/iwishiwasaneagle/) extended functionality of the popular RPI package [wiringPi](https://github.com/iwishiwasaneagle/WiringPi/) to add this functionality via the deprecated function `waitForInterrupt`. In short, this is a light-weight wrapper for the `poll` function and its implementation can be found [here][WP_waitForInterrupt]. Through this, the door `close->open->close` state checking that the sanitation relies on could be easily implemented without required polling. This can be seen [here][BOH_uvcrunnable]. The name of [`io::Door_Helper::blocking_wait_for_door`][BOH_blockingwaitfordoor] should not be interpreted as truly blocking, as it itself is a wrapper of [`wiringPi waitForInterrupt`][WP_waitForInterrupt] and as previously mentioned is a wrapper of `poll`.
+
+Next, we turn to the NFC detection functionality. Since the NFC device (PN532) requires a significant amount of time to detect a device, it was again decided to call the functionality as required. Through `libnfc` this was easily done via `nfc_initiator_poll_target`. However, as the name suggests, this is again a polling based function this is because by nature NFC is not even-driven and requires active scanning. Therefore, at the end of the aforementioned door `close->open->close` state check, the NFC reader is triggered from within the `io::Door_Runnable` thread. Furthermore, a one-shot functionality was added for more data gathering over time for `webapp`. This started the poll in a new thread. 
+
+[BOH_blockingwaitfordoor]: https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/io_server/src/io_door.cpp#L3-L14
+[BOH_uvcrunnable]: https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/io_server/src/io_uvc.cpp#L21-L81
+[WP_waitForInterrupt]: https://github.com/iwishiwasaneagle/WiringPi/blob/f16e757ba44783d587360d76ade71824ae3f94db/wiringPi/wiringPi.c#L1914-L2021
