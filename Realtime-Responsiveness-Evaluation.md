@@ -1,5 +1,28 @@
 # `api`
 
+General Info: 
+
+Table: 
+| Request Type  |  Request  | Response Time (ms) |   
+|---|---|---|
+|POST   |   |   |   
+|GET   |   |   |   
+|GET   |   |   |   
+|GET   |   |   |   
+|GET   |   |   |
+|GET   |   |   |   
+|GET   |   |   |
+|GET   |   |   |   
+|GET   |   |   |
+|GET   |   |   |   
+|GET   |   |   |
+|GET   |   |   |   
+|GET   |   |   |
+|GET   |   |   |   
+|GET   |   |   |
+|GET   |   |   |   
+|GET   |   |   |
+
 # `webapp`
 
 As `webapp` was written using [React][react], it allowed us to use [Promises][promises]. These allow fully asynchronous functionality when developing the web app. These can be chained together to ensure that no aspect of the GUI ever blocks the main thread. 
