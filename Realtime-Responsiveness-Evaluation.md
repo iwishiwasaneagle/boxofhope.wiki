@@ -1,8 +1,8 @@
 # `api`
 
-General Info: mention average response time, importance of response time etc. 
+When evaluating the realtime responsiveness of an API, it is important to note that a realtime API is often defined as being a synchronous, bi-directional communication channel between endpoints at a speed of less than 100ms. The API created within this project was designed and tested with this definition in mind. 
 
-The following table outlines the response times for each API request. This data was gathered during API testing, as laid out in the `api` [README.md](../blob/main/api/README.md).
+The following table outlines the response times for each API request. This data was gathered during API testing, as laid out in the `api` [README.md](../blob/main/api/README.md). Each request meets the realtime response time requirement of 100ms. 
 
 | Request Type  |  Request  | Response Time (ms) |   
 |---|---|:-:|
