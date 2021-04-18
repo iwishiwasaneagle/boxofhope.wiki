@@ -44,7 +44,7 @@ end
 ```
 The software aspect of this is implemented [here][BOH_uvckillswitch] and is a low-level interrupt for any form of edge on the door-switch PIN will trigger a check if the door is open, if so the UVC LEDs are turned off.
 
-Out test for real-time development can be seen below and satisfies the team's expectations for `io_server`
+Our test for real-time development can be seen below and satisfies the team's expectations for `io_server`
 | Problem | Solution | Fixed |
 |-|-|:-:|
 | `IsUserHome` has to be polled  | - Fully managed within seperate thread<br>- Low polling times | ✅ |
