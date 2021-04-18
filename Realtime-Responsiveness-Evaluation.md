@@ -15,7 +15,7 @@ This was improved by around `200ms` to `500ms` when "compiled" via the react eng
 
 ![Load performance (prod)](https://github.com/iwishiwasaneagle/boxofhope/blob/bde4caaceaf94c271065376acfc1a2292b30e972/img/boh_webapp_load_prod.png)
 
-Finally, the webapp uses [chatrt.js][chartjs] to display data, as well as [react-bootstrap][reactbootstrap] for styling. Therefore FPS performance is key for a smooth UX. Below is a timeline of the frames per second (FPS) during heavy usage. As can be seen, a maximum FPS of `60` is achieved and a minimum of `8.54` with an average of `56.78`. Note: the minimum FPS was achieved during two refreshes of the page.
+Finally, the webapp uses [chatrt.js][chartjs] to display data, as well as [react-bootstrap][reactbootstrap] for styling. Therefore FPS performance is key for a smooth UX. Below is a timeline of the frames per second (FPS) during heavy usage. As can be seen, a maximum FPS of `60` is achieved and a minimum of `8.54` with an average of `56.78`. Achieving the highest FPS possible is [imperative for a smooth feel][sixty] when interacting a website.   
 
 ![FPS performance](https://github.com/iwishiwasaneagle/boxofhope/blob/1a09a6ef31b7df54f62a2562c89d0ff08144da5d/img/boh_webapp_fps.png)
 
@@ -24,6 +24,7 @@ Finally, the webapp uses [chatrt.js][chartjs] to display data, as well as [react
 [loadtime]: https://addons.mozilla.org/en-GB/firefox/addon/load-time/
 [react]: https://reactjs.org/
 [promises]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+[sixty]: https://www.technologyx.com/featured/understanding-frame-rate-look-truth-behind-30v60-fps/
 
 # `io_server`
 
