@@ -64,3 +64,7 @@ You may wish to run BOH on your raspberry pi but access the everything on your l
 ssh -NL 3000:localhost:3000 [USER]@[RPI_IP] -L 3001:localhost:3001 [USER]@[RPI_IP]
 ```
 Then access `webapp` at `https://localhost:3000` and `api` at `https://localhost:300` with full access via Firefox debug console or Postman.
+
+## YouTube Tutorial
+
+If you need more help with setting up the software for your own Box of Hope, check out out Software Setup Tutorial Video on [YouTube](https://youtu.be/nG4Cgt_xKiQ).
