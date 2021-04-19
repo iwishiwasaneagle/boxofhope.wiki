@@ -26,7 +26,7 @@ This enables the system to keep track of what mask is inside the box. If needed,
 
 ## `Webapp`
 
-The **self-hosted** webapp handles the subscriptions with `PushSubscription` service workers.
+The **self-hosted** webapp handles the subscriptions with `PushSubscription` service workers. This allows the webapp to be hosted **locally** only (no port-forwarding) preventing possible vulnerabilities. Through this [`Push API`][pushnotif], the local server can send notifications via the browsers externally hosted domain ensuring users ALWAYS receive the messages.
 
 The webapp shows the real-time status of the box, such as whether the door is open, and whether a mask is placed inside. Additionally, these states are stored and plotted on a graph over a time window - for data fanatics. 
 
@@ -36,8 +36,10 @@ Additionally, the webapp handles the notifications. There are two types:
 
 More documentation about `webapp` can be found [here](https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/webapp/README.md).
 
+[pushnotif]: https://developer.mozilla.org/en-US/docs/Web/API/Push_API
+
 ## `API`
 
-The RESTful API handles HTTP requests, allowing communication between the server and the client. Five schemas are contained within the API: `maskModel`, `stateModel`, `settingsModel`, `userHomeModel` and `notificationModel`. This API requires no authentication.
+The RESTful API handles HTTP requests, allowing communication between the server and the client. Four schemas are contained within the API: `masks`, `states`, `settings` and `notifications`. This API requires no authentication.
 
 More documentation on the `api` can be found [here](https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/api/README.md).
