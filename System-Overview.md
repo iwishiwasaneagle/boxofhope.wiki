@@ -2,9 +2,7 @@
 
 Box of Hope as a product serves as a great place to store your face mask when you are home. We recommend placating it by your front door or a dresser, so you can easily take the mask with you as you are about to leave the house. 
 
-It consists of multiple components and each fulfills its key function. 
-
-There are 3 components to this project: `api`, `webapp`, and `io_server`.
+It consists of 3 components and each fulfils its key function: `api`, `webapp`, and `io_server`.
 
 ## `io_server`
 
@@ -33,7 +31,7 @@ The **self-hosted** webapp handles the subscriptions with `PushSubscription` ser
 The webapp shows the real-time status of the box, such as whether the door is open, and whether a mask is placed inside. Additionally, these states are stored and plotted on a graph over a time window - for data fanatics. 
 
 Additionally, the webapp handles the notifications. There are two types:
-1. Forgotten mask: notifies you when you leave the house without a mask. The is user home state detection is done by making the assumption that the user (a geek) carries a mobile phone or some other WiFi enabled technology on them. Ergo, the user is home if the portable device's IPv4 address is on the same network.
+1. Forgotten mask: notifies you when you leave the house without a mask. The is user home state detection is done by making the assumption that the user (a geek) carries a mobile phone or some other WiFi-enabled technology on them. Ergo, the user is home if the portable device's IPv4 address is on the same network.
 1. Washing reminders: After a mask is taken out 3 times, a notification to wash the mask thoroughly (in a washing machine) is provided, as especially consumer-grade UV LEDs cannot remove all germs. 
 
 More documentation about `webapp` can be found [here](https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/webapp/README.md).
