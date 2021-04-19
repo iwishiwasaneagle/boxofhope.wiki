@@ -1,4 +1,4 @@
-Follow [this video](https://fb.watch/4Y3MU3stBb/) to get a setp-by-step guide on how to install all box of hope packages. 
+Follow these installation instructions to install the required packages: 
 
 ```bash
 ####################
