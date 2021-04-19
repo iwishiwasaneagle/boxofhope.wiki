@@ -6,7 +6,6 @@
    * [Hardware][setuphardware]
    * [Software][setupsoftware]
 * [System Overview][sysoverview]
-* [Usage][usage]
 
 # Quick access
 * [Documentation][docs]
