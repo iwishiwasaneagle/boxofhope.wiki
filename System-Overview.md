@@ -38,6 +38,6 @@ More documentation about `webapp` can be found [here](https://github.com/iwishiw
 
 ## `API`
 
-The RESTful API handles HTTP requests, allowing communication between the server and the client. Four schemas are contained within the API: `masks`, `states`, `settings` and `notifications`. This API requires no authentication.
+The RESTful API handles HTTP requests, allowing communication between the server and the client. Five schemas are contained within the API: `maskModel`, `stateModel`, `settingsModel`, `userHomeModel` and `notificationModel`. This API requires no authentication.
 
 More documentation on the `api` can be found [here](https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/api/README.md).
