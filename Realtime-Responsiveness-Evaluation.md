@@ -1,51 +1,3 @@
-# `api`
-
-A RESTful API was designed and implemented following the Representational State Transfer (REST) architectural pattern. REST APIs are seen as fast, lightweight, and scalable - well suited to real-time applications.
-
-Express was used when building the API. Express is a minimal, open-source and flexible Node.js web app framework designed to make developing websites, web apps, & API’s much easier. It’s a web framework that lets you structure a web application to handle multiple different HTTP requests at a specific URL. Express allows asynchronous operations using various techniques: [Callbacks][callbacks], [Promises][promises], and [async/await][async/await].
-
-When evaluating the realtime responsiveness of an API, it is important to note that a realtime API is often defined as being a communication channel between endpoints at a speed of less than 100ms. The API created within this project was designed and tested with this definition in mind. 
-
-The following table outlines the response times for each API request. This data was gathered during API testing, as laid out in the `api` [README.md](../blob/main/api/README.md). Each request meets the realtime response time requirement of 100ms. 
-
-| Request Type  |  Request  | Response Time (ms) |   
-|---|---|:-:|
-|POST   |/state/register-new        | 73 |   
-|GET    |/state/uvc/latest          | 11 |   
-|GET    |/state/uvc/all             | 6  |   
-|GET    |/state/uvc/since/:days     | 6  |   
-|GET    |/state/door/latest         | 5  |   
-|GET    |/state/door/all            | 6  |   
-|GET    |/state/door/since/:days    | 6  |   
-|GET    |/state/mask/latest         | 11 |   
-|GET    |/state/mask/all            | 6  |   
-|GET    |/state/mask/since/:days    | 5  |  
-|DELETE |/state/:id                 | 5  |   
-|POST   |/userHome/user-status      | 7  |   
-|GET    |/userHome/user-status/:id  | 6  |
-|GET    |/userHome/latest           | 5  |   
-|GET    |/userHome/all              | 6  |
-|GET    |/userHome/since/:days      | 6  |   
-|PUT    |/userHome/user-status/:id  | 8  |
-|DELETE |/userHome/user-status/:id  | 5  |   
-|POST   |/settings/register-new     | 6  |
-|GET    |/settings/sterilisation    | 6  |   
-|GET    |/settings/max-wears        | 5  |
-|GET    |/settings/max-days         | 6  |   
-|DELETE |/settings/:id              | 6  |  
-|POST   |/mask/register-new         | 7  |
-|GET    |/mask/:id                  | 6  |   
-|PUT    |/mask/:id                  | 5  |
-|GET    |/mask/mask-count           | 6  |   
-|DELETE |/mask/:id                  | 5  |
-|POST   |/notification/register-new | 10 |
-|GET    |/notification/id/:id       | 6  |   
-|POST   |notification/send/:id      | 7  |
-|GET    |/notification/latest       | 12 |   
-|DELETE |/notification/id/:id       | 5  |
-
-[callbacks]: https://developer.mozilla.org/en-US/docs/Glossary/Callback_function
-[async/await]: https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await
 # `webapp`
 
 As `webapp` was written using [React][react], it allowed us to use [Promises][promises]. These allow fully asynchronous functionality when developing the web app. These can be chained together to ensure that no aspect of the GUI ever blocks the main thread. 
@@ -104,3 +56,52 @@ Our test for real-time development can be seen below and satisfies the team's ex
 [WP_waitForInterrupt]: https://github.com/iwishiwasaneagle/WiringPi/blob/f16e757ba44783d587360d76ade71824ae3f94db/wiringPi/wiringPi.c#L1914-L2021
 [BOH_uvckillswitch]: https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/io_server/src/io_uvc.cpp#L51-L62
 [josephscott]: https://blog.josephscott.org/2011/10/14/timing-details-with-curl/
+
+# `api`
+
+A RESTful API was designed and implemented following the Representational State Transfer (REST) architectural pattern. REST APIs are seen as fast, lightweight, and scalable - well suited to real-time applications.
+
+Express was used when building the API. Express is a minimal, open-source and flexible Node.js web app framework designed to make developing websites, web apps, & API’s much easier. It’s a web framework that lets you structure a web application to handle multiple different HTTP requests at a specific URL. Express allows asynchronous operations using various techniques: [Callbacks][callbacks], [Promises][promises], and [async/await][async/await].
+
+When evaluating the realtime responsiveness of an API, it is important to note that a realtime API is often defined as being a communication channel between endpoints at a speed of less than 100ms. The API created within this project was designed and tested with this definition in mind. 
+
+The following table outlines the response times for each API request. This data was gathered during API testing, as laid out in the `api` [README.md](../blob/main/api/README.md). Each request meets the realtime response time requirement of 100ms. 
+
+| Request Type  |  Request  | Response Time (ms) |   
+|---|---|:-:|
+|POST   |/state/register-new        | 73 |   
+|GET    |/state/uvc/latest          | 11 |   
+|GET    |/state/uvc/all             | 6  |   
+|GET    |/state/uvc/since/:days     | 6  |   
+|GET    |/state/door/latest         | 5  |   
+|GET    |/state/door/all            | 6  |   
+|GET    |/state/door/since/:days    | 6  |   
+|GET    |/state/mask/latest         | 11 |   
+|GET    |/state/mask/all            | 6  |   
+|GET    |/state/mask/since/:days    | 5  |  
+|DELETE |/state/:id                 | 5  |   
+|POST   |/userHome/user-status      | 7  |   
+|GET    |/userHome/user-status/:id  | 6  |
+|GET    |/userHome/latest           | 5  |   
+|GET    |/userHome/all              | 6  |
+|GET    |/userHome/since/:days      | 6  |   
+|PUT    |/userHome/user-status/:id  | 8  |
+|DELETE |/userHome/user-status/:id  | 5  |   
+|POST   |/settings/register-new     | 6  |
+|GET    |/settings/sterilisation    | 6  |   
+|GET    |/settings/max-wears        | 5  |
+|GET    |/settings/max-days         | 6  |   
+|DELETE |/settings/:id              | 6  |  
+|POST   |/mask/register-new         | 7  |
+|GET    |/mask/:id                  | 6  |   
+|PUT    |/mask/:id                  | 5  |
+|GET    |/mask/mask-count           | 6  |   
+|DELETE |/mask/:id                  | 5  |
+|POST   |/notification/register-new | 10 |
+|GET    |/notification/id/:id       | 6  |   
+|POST   |notification/send/:id      | 7  |
+|GET    |/notification/latest       | 12 |   
+|DELETE |/notification/id/:id       | 5  |
+
+[callbacks]: https://developer.mozilla.org/en-US/docs/Glossary/Callback_function
+[async/await]: https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await
