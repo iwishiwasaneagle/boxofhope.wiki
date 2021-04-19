@@ -50,6 +50,10 @@ LED- -> FET_D
 
 All components need to share a common ground! Otherwise, damage will occur. 
 
+## YouTube Tutorial
+
+If you need more help with setting up the hardware for your own Box of Hope, check out out Hardware Setup Tutorial Video on [YouTube](https://youtu.be/WkomsW2hfIU).
+
 
 [pn532tutorial]: https://blog.stigok.com/2017/10/12/setting-up-a-pn532-nfc-module-on-a-raspberry-pi-using-i2c.html
 
