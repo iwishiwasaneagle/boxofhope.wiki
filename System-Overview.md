@@ -2,13 +2,15 @@
 
 Box of Hope as a product serves as a great place to store your face mask when you are home. We recommend placating it by your front door or a dresser, so you can easily take the mask with you as you are about to leave the house. 
 
-It consists of 3 components and each fulfils its key function: `api`, `webapp`, and `io_server`.
+It consists of 3 components and each fulfils its key function: `api`, `webapp`, and `io_server`. 
 
 ## `io_server`
 
 This is the C++ embedded program that actively runs on the Raspberry Pi. This system controls the door switch, NFC reader, etc.
 
 More documentation about `io_server` can be found [here](https://github.com/iwishiwasaneagle/boxofhope/blob/917b0843819b291c59422c5bb40f5cc67c7b6ab7/io_server/README.md).
+
+The physical hardware electronics arrangement is described in the [Hardware Setup Page](https://github.com/iwishiwasaneagle/boxofhope/wiki/Setup---Hardware).
 
 ### UV Light
 
