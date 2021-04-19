@@ -1,6 +1,10 @@
 # `api`
 
-When evaluating the realtime responsiveness of an API, it is important to note that a realtime API is often defined as being a synchronous, bi-directional communication channel between endpoints at a speed of less than 100ms. The API created within this project was designed and tested with this definition in mind. 
+A RESTful API was designed and implemented following the Representational State Transfer (REST) architectural pattern. REST APIs are seen as fast, lightweight, and scalable - well suited to real-time applications.
+
+Express was used when building the API. Express is a minimal, open-source and flexible Node.js web app framework designed to make developing websites, web apps, & API’s much easier. It’s a web framework that lets you structure a web application to handle multiple different HTTP requests at a specific URL. Express allows asynchronous operations using various techniques: [Callbacks][callbacks], [Promises][promises], and [async/await][async/await].
+
+When evaluating the realtime responsiveness of an API, it is important to note that a realtime API is often defined as being a communication channel between endpoints at a speed of less than 100ms. The API created within this project was designed and tested with this definition in mind. 
 
 The following table outlines the response times for each API request. This data was gathered during API testing, as laid out in the `api` [README.md](../blob/main/api/README.md). Each request meets the realtime response time requirement of 100ms. 
 
@@ -40,6 +44,8 @@ The following table outlines the response times for each API request. This data 
 |GET    |/notification/latest       | 12 |   
 |DELETE |/notification/id/:id       | 5  |
 
+[callbacks]: https://developer.mozilla.org/en-US/docs/Glossary/Callback_function
+[async/await]: https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous/Async_await
 # `webapp`
 
 As `webapp` was written using [React][react], it allowed us to use [Promises][promises]. These allow fully asynchronous functionality when developing the web app. These can be chained together to ensure that no aspect of the GUI ever blocks the main thread. 
